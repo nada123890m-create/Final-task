@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التخزين السحابي | تقرير ندى محمد</title>
+  <style>
+    :root {
+      --page: #f2f6fc; --card: #ffffff; --text: #243247;
+      --muted: #617187; --primary: #2457a7; --accent: #138477;
+      --line: #dce5f0; --shadow: 0 8px 24px rgba(25, 50, 85, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--page); color: var(--text);
+      font-family: Tahoma, Arial, sans-serif; font-size: 17px; line-height: 2;
+      transition: background .25s, color .25s;
+    }
+    body.dark {
+      --page: #101827; --card: #1b293b; --text: #e7edf6;
+      --muted: #b1bfd1; --primary: #8ab4ff; --accent: #5bd0bd;
+      --line: #34465e; --shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+    .topbar { position: sticky; top: 0; z-index: 10; background: var(--card); border-bottom: 1px solid var(--line); }
+    .toolbar {
+      max-width: 1000px; margin: auto; padding: 10px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { color: var(--primary); font-weight: bold; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--line); border-radius: 9px; padding: 8px 14px;
+      background: var(--card); color: var(--text); font: inherit; font-size: 14px;
+      cursor: pointer; transition: .2s;
+    }
+    button:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+    #progress-track { height: 3px; background: var(--line); }
+    #progress { height: 3px; width: 0; background: var(--accent); }
+    main { width: min(920px, calc(100% - 30px)); margin: 28px auto 55px; }
+    .hero {
+      padding: 38px 24px; text-align: center; color: white; border-radius: 20px;
+      background: linear-gradient(130deg, #2457a7, #138477); box-shadow: var(--shadow);
+    }
+    .hero .symbol { font-size: 42px; line-height: 1.3; }
+    .hero h1 { margin: 8px 0; font-size: clamp(28px, 5vw, 40px); }
+    .hero h2 { margin: 0; font-size: clamp(18px, 3vw, 23px); font-weight: 500; }
+    .welcome {
+      margin: 16px 0 0; padding: 10px 14px; border-radius: 10px;
+      background: rgba(255,255,255,.15); font-size: 16px;
+    }
+    .student, .intro, .section, .references {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 15px; box-shadow: var(--shadow);
+    }
+    .student { margin: 20px 0; padding: 20px 24px; }
+    .student h3 { margin: 0 0 12px; text-align: center; color: var(--primary); }
+    .student-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5px 22px; }
+    .student-grid p { margin: 3px 0; }
+    .student strong { color: var(--accent); }
+    .intro { padding: 20px 24px; margin-bottom: 20px; border-right: 5px solid var(--accent); }
+    .intro p { margin: 0; }
+    .section { margin: 17px 0; overflow: hidden; }
+    .section h2 { margin: 0; padding: 13px 21px; color: var(--primary); font-size: 21px; background: rgba(36,87,167,.06); border-bottom: 1px solid var(--line); }
+    .section-content { padding: 12px 23px 20px; }
+    .section h3 { color: var(--accent); font-size: 18px; margin: 12px 0 4px; }
+    .section p { margin: 8px 0; }
+    .section p + p { padding-top: 5px; }
+    .references { padding: 18px 23px; margin-top: 20px; }
+    .references h2 { margin-top: 0; color: var(--primary); }
+    .references li { margin: 7px 0; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { color: var(--muted); text-align: center; font-size: 14px; padding: 20px; }
+    @media (max-width: 600px) {
+      body { font-size: 15px; }
+      main { width: min(100% - 20px, 920px); margin-top: 15px; }
+      .hero { padding: 28px 15px; }
+      .student-grid { grid-template-columns: 1fr; }
+      .intro, .section-content, .references { padding-left: 16px; padding-right: 16px; }
+      .toolbar { justify-content: center; }
+    }
+    @media print {
+      .topbar, .actions, #progress-track, .welcome, footer { display: none !important; }
+      body { background: white; color: black; font-size: 14px; }
+      main { width: 100%; margin: 0; }
+      .hero { background: #e8eef8 !important; color: #172b4d; box-shadow: none; }
+      .student, .intro, .section, .references { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="toolbar">
+      <div class="brand">📘 التقرير البحثي</div>
+      <div class="actions">
+        <button type="button" id="welcomeBtn">رسالة ترحيب</button>
+        <button type="button" id="themeBtn">تغيير المظهر</button>
+        <button type="button" id="printBtn">طباعة التقرير</button>
+      </div>
+    </div>
+    <div id="progress-track"><div id="progress"></div></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="symbol" aria-hidden="true">☁️</div>
+      <h1>التخزين السحابي</h1>
+      <h2>كيف يخزن جوجل درايف الملفات ويسمح بمشاركتها؟</h2>
+      <p class="welcome" id="welcomeMessage" aria-live="polite">مرحباً بكِ في التقرير البحثي عن التخزين السحابي.</p>
+    </section>
+
+    <section class="student">
+      <h3>بيانات الطالبة</h3>
+      <div class="student-grid">
+        <p><strong>المقرر:</strong> تطبيقات الإنترنت والمنصات الإلكترونية</p>
+        <p><strong>اسم الطالبة:</strong> ندى محمد السيد عبدالهادي</p>
+        <p><strong>الرقم الجامعي:</strong> 2500011</p>
+        <p><strong>الفرقة:</strong> الثانية</p>
+        <p><strong>تحت إشراف:</strong> د. مها زغلول</p>
+        <p><strong>المعهد:</strong> معهد الدلتا العالي لنظم المعلومات الإدارية والمحاسبية</p>
+        <p><strong>العام الدراسي:</strong> 2026/2027</p>
+      </div>
+    </section>
+
+    <section class="intro">
+      <p>
+        شهدت تكنولوجيا المعلومات في السنوات الأخيرة تحولاً جذرياً من الاعتماد على أجهزة التخزين المحلية التقليدية
+        (مثل الأقراص الصلبة والفلاشات) إلى الاعتماد على منصات الحوسبة السحابية. وتعد منصة جوجل درايف واحدة من
+        أبرز المنصات الإلكترونية التي توفر خدمات التخزين ومشاركة البيانات عبر شبكة الإنترنت. ويهدف هذا التقرير
+        إلى إعطاء فكرة شاملة ومبسطة حول آلية عمل جوجل درايف، وكيف يقوم باستضافة الملفات وتخزينها على الخوادم،
+        بالإضافة إلى كيفية إدارة صلاحيات مشاركة الملفات بين المستخدمين بأمان وسهولة.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>أولاً: مفهوم التخزين السحابي وبنية جوجل درايف</h2>
+      <div class="section-content">
+        <p>التخزين السحابي هو نموذج يتيح حفظ الملفات والمستندات الرقمية على خوادم بعيدة تدار بواسطة شركات عالمية، ويتم الوصول إليها عبر الإنترنت.</p>
+        <h3>مراكز البيانات (Data Center)</h3>
+        <p>عند رفع ملف على جوجل درايف، ينقل الملف مشفراً عبر الإنترنت ليتم تخزينه في مراكز بيانات ضخمة تابعة لشركة جوجل وموزعة جغرافياً حول العالم.</p>
+        <h3>التخزين الموزع وتأمين البيانات</h3>
+        <p>لا يُحفظ الملف في خادم واحد فقط، بل تُوزع نسخه الاحتياطية على عدة خوادم لضمان عدم ضياع البيانات حتى في حالة حدوث أعطال في أحد الخوادم.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>ثانياً: آلية إدارة الملفات وتنسيقها</h2>
+      <div class="section-content">
+        <h3>يوفر جوجل درايف أدوات ذكية لتنظيم المستندات والتعامل معها:</h3>
+        <p><strong>المزامنة الفورية:</strong> تحديث الملفات تلقائياً عبر جميع الأجهزة المتصلة بالحساب (كمبيوتر، هاتف، جهاز لوحي).</p>
+        <p><strong>سجل التعديلات:</strong> إمكانية تتبع التغييرات ومراجعة النسخ القديمة للملفات واستعادتها في أي وقت.</p>
+        <p><strong>البحث والذكاء الاصطناعي:</strong> الاعتماد على التقنيات الحديثة التي تتيح البحث داخل محتوى الصور والمستندات النصية بسهولة.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>ثالثاً: نظام المشاركة والصلاحيات</h2>
+      <div class="section-content">
+        <h3>تتميز المنصات السحابية بتسهيل العمل الجماعي عبر نظام أمان وصلاحيات محددة:</h3>
+        <p><strong>إنشاء الرابط الفريد:</strong> ينشئ النظام رابطاً خاصاً يشير إلى موقع الملف في السحابة.</p>
+        <h3>مستويات الصلاحيات</h3>
+        <p><strong>عارض (Viewer):</strong> يسمح بالقراءة فقط دون إمكانية التعديل.</p>
+        <p><strong>معلق (Commenter):</strong> يتيح إضافة ملاحظات جانبية فقط.</p>
+        <p><strong>محرر (Editor):</strong> يمنح التحكم في التعديل والكتابة بالتعاون المباشر.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>رابعاً: الأمثلة التطبيقية والأهمية للمتعلمين</h2>
+      <div class="section-content">
+        <p><strong>التعاون الأكاديمي:</strong> يمكن الطلاب من كتابة التقارير والمشروعات الجماعية بشكل مشترك وفي الوقت نفسه، دون الحاجة إلى التبادل التقليدي للملفات.</p>
+        <p><strong>حماية الأبحاث:</strong> تساعد على حماية أبحاث ومشروعات الطلاب من الضياع أو التلف الناتج عن مشكلات الأجهزة المحلية.</p>
+        <p><strong>إتاحة الوصول:</strong> الوصول إلى جميع المواد العلمية والأنشطة من أي مكان دون التقيد بجهاز محدد.</p>
+      </div>
+    </section>
+
+    <section class="intro">
+      <p>
+        يتبين أن منصة جوجل درايف ليست مجرد قرص صلب افتراضي لتخزين البيانات، بل هي بيئة متكاملة تدمج بين
+        التخزين السحابي الآمن والعمل الجماعي التفاعلي وأدوات إدارة المحتوى. إن فهم آلية عمل هذه المنصات يعد
+        خطوة أساسية لكل طالب ومطور في عصر التحول الرقمي لتطبيقات الإنترنت والمنصات الإلكترونية.
+      </p>
+    </section>
+
+    <section class="references">
+      <h2>المراجع (References)</h2>
+      <p>الموقع الرسمي لدعم جوجل درايف:</p>
+      <ul>
+        <li><a href="https://support.google.com/drive/answer/2424384" target="_blank" rel="noopener">تخزين الملفات ومشاركتها بأمان</a></li>
+        <li><a href="https://support.google.com/drive/answer/141702" target="_blank" rel="noopener">حماية الخصوصية وتأمين الملفات</a></li>
+        <li><a href="https://support.google.com/drive/answer/10375054" target="_blank" rel="noopener">معلومات وإرشادات إضافية حول Google Drive</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>تم إعداد الصفحة باستخدام HTML وCSS وJavaScript</footer>
+
+  <script>
+    // زر رسالة الترحيب: يعرض تنبيهاً ويحدّث النص داخل الصفحة.
+    const welcomeBtn = document.getElementById('welcomeBtn');
+    const welcomeMessage = document.getElementById('welcomeMessage');
+
+    welcomeBtn.addEventListener('click', function () {
+      alert('أهلاً وسهلاً بكِ في تقرير التخزين السحابي!');
+      welcomeMessage.textContent = 'شكراً لزيارتكِ! نتمنى لكِ قراءة ممتعة ومفيدة عن Google Drive.';
+    });
+
+    // زر تغيير المظهر بين الوضع الفاتح والداكن.
+    document.getElementById('themeBtn').addEventListener('click', function () {
+      document.body.classList.toggle('dark');
+    });
+
+    // زر طباعة التقرير.
+    document.getElementById('printBtn').addEventListener('click', function () {
+      window.print();
+    });
+
+    // شريط يوضح مقدار التقدم أثناء النزول في الصفحة.
+    window.addEventListener('scroll', function () {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      document.getElementById('progress').style.width = progress + '%';
+    });
+  </script>
+</body>
+</html>
